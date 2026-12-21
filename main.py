@@ -9,8 +9,10 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: one English line, 1-280 characters, no links.
     assert 1 <= len(LINE) <= 280, len(LINE)
-    assert "\n" not in LINE
+    assert "\n" not in LINE and "http" not in LINE
+    assert LINE.isascii() and LINE.strip() == LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
